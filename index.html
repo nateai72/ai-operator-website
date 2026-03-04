@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operator AI — Run Your Business on Autopilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #0e0d0b;
+      --bg-elevated: #161410;
+      --bg-card: #1a1814;
+      --gold: #e1b072;
+      --gold-light: #f1dca2;
+      --gold-dark: #c8943c;
+      --cream: #f2fef7;
+      --text-primary: #f2fef7;
+      --text-secondary: rgba(241, 220, 162, 0.72);
+      --text-muted: rgba(225, 176, 114, 0.42);
+      --border: rgba(225, 176, 114, 0.12);
+      --nav-height: 6.8rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      line-height: 1.6;
+      background-color: var(--bg);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      padding: 0 4rem;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease;
+      background: linear-gradient(180deg, rgba(14,13,11,0.92) 0%, rgba(14,13,11,0) 100%);
+    }
+    .nav.scrolled {
+      background: rgba(14,13,11,0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .nav-logo img { height: 42px; width: auto; }
+    .nav-links {
+      display: flex; align-items: center; gap: 0.4rem;
+      margin: 0 auto; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; font-weight: 400;
+      color: var(--text-secondary); text-decoration: none;
+      padding: 0.5rem 0.9rem; border-radius: 6px;
+      transition: color 0.2s ease; letter-spacing: 0.02em;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+    .btn-ghost {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; font-weight: 400; color: var(--text-secondary);
+      text-decoration: none; padding: 0.55rem 1.1rem; border-radius: 6px;
+      border: 1px solid rgba(225,176,114,0.2); background: transparent;
+      transition: background 0.2s, border-color 0.2s, color 0.2s; cursor: pointer;
+    }
+    .btn-ghost:hover { background: rgba(225,176,114,0.06); border-color: rgba(225,176,114,0.38); color: var(--text-primary); }
+    .btn-primary {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; font-weight: 700; color: #0e0d0b;
+      text-decoration: none; padding: 0.6rem 1.3rem; border-radius: 6px;
+      background: var(--gold); border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    /* TYPOGRAPHY */
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem;
+    }
+    .section-label::before {
+      content: ''; width: 18px; height: 1px;
+      background: var(--gold); display: block;
+    }
+    .display-xl {
+      font-family: 'JetBrains Mono', monospace; font-weight: 800;
+      font-size: clamp(2.6rem, 5.2vw, 4.6rem); line-height: 1.05;
+      letter-spacing: -0.03em; color: var(--text-primary);
+    }
+    .display-lg {
+      font-family: 'JetBrains Mono', monospace; font-weight: 800;
+      font-size: clamp(1.9rem, 3.8vw, 3.25rem); line-height: 1.1;
+      letter-spacing: -0.025em; color: var(--text-primary);
+    }
+    .body-lg {
+      font-size: 0.9375rem; font-weight: 300;
+      color: var(--text-secondary); line-height: 1.8;
+    }
+    .body-md {
+      font-size: 0.8125rem; font-weight: 300;
+      color: var(--text-secondary); line-height: 1.75;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      padding-top: 9rem; padding-bottom: 7rem;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .hero-glow-warm {
+      position: absolute; top: 5%; right: -5%;
+      width: 700px; height: 600px;
+      background: radial-gradient(ellipse at 60% 40%, rgba(225,176,114,0.18) 0%, rgba(200,148,60,0.09) 40%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-glow-gold {
+      position: absolute; top: 45%; left: -8%;
+      width: 500px; height: 400px;
+      background: radial-gradient(ellipse, rgba(225,176,114,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto; padding: 0 4rem;
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      gap: 5rem; align-items: center;
+    }
+    .hero-left { max-width: 520px; }
+    .hero-ctas {
+      display: flex; gap: 0.75rem;
+      margin-top: 2.5rem; flex-wrap: wrap;
+    }
+    .btn-hero-primary {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; font-weight: 700;
+      color: #0e0d0b; text-decoration: none; padding: 0.85rem 1.75rem;
+      border-radius: 6px; background: var(--gold); border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.07em; text-transform: uppercase;
+    }
+    .btn-hero-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-hero-primary:active { transform: translateY(0); }
+    .btn-hero-ghost {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; font-weight: 400;
+      color: var(--text-primary); text-decoration: none; padding: 0.85rem 1.75rem;
+      border-radius: 6px; border: 1px solid rgba(225,176,114,0.25); background: transparent;
+      cursor: pointer; display: flex; align-items: center; gap: 0.5rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-hero-ghost:hover { background: rgba(225,176,114,0.06); border-color: rgba(225,176,114,0.48); }
+
+    /* PRODUCT MOCK — HERO */
+    .product-mock-hero {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(225,176,114,0.14); background: #131208;
+      box-shadow: 0 80px 120px rgba(0,0,0,0.7), 0 30px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(225,176,114,0.05);
+      transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
+      transition: transform 0.5s ease;
+    }
+    .product-mock-hero:hover { transform: perspective(1200px) rotateY(-3deg) rotateX(1deg); }
+    .mock-titlebar {
+      height: 36px; background: #1e1c10;
+      display: flex; align-items: center; padding: 0 1rem; gap: 6px;
+      border-bottom: 1px solid rgba(225,176,114,0.1);
+    }
+    .mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .mock-dot.red { background: #ff5f57; }
+    .mock-dot.yellow { background: #febc2e; }
+    .mock-dot.green { background: #28c840; }
+    .mock-body { display: grid; grid-template-columns: 220px 1fr; height: 420px; }
+    .mock-sidebar { background: #131208; border-right: 1px solid rgba(225,176,114,0.08); padding: 1rem 0.75rem; }
+    .mock-sidebar-section {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(225,176,114,0.42);
+      margin-bottom: 0.5rem; margin-top: 1rem; padding: 0 0.5rem;
+    }
+    .mock-sidebar-section:first-child { margin-top: 0; }
+    .mock-sidebar-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.4rem 0.5rem; border-radius: 5px;
+      font-size: 0.73rem; color: rgba(241,220,162,0.42); cursor: pointer;
+      transition: background 0.15s;
+    }
+    .mock-sidebar-item.active { background: rgba(225,176,114,0.12); color: rgba(241,220,162,0.92); }
+    .mock-content { background: #111006; padding: 1rem; overflow: hidden; }
+    .mock-toolbar {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1rem; padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .mock-toolbar-btn {
+      font-size: 0.65rem; color: rgba(225,176,114,0.5);
+      background: rgba(225,176,114,0.05); border: 1px solid rgba(225,176,114,0.1);
+      border-radius: 4px; padding: 0.3rem 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .mock-toolbar-btn.active {
+      background: rgba(225,176,114,0.15); border-color: rgba(225,176,114,0.35);
+      color: rgba(241,220,162,0.92);
+    }
+    .mock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mock-thumb {
+      border-radius: 6px; overflow: hidden; background: #111006;
+      aspect-ratio: 16/10; position: relative; border: 1px solid var(--border);
+    }
+    .mock-thumb-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+    }
+    .mock-thumb-badge {
+      position: absolute; bottom: 5px; left: 6px;
+      font-size: 0.54rem; font-weight: 700; color: rgba(255,255,255,0.7);
+      background: rgba(0,0,0,0.5); padding: 1px 5px; border-radius: 3px;
+      font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em;
+    }
+    .mock-thumb.featured { grid-column: span 2; grid-row: span 2; }
+
+    /* TRUST BAR */
+    .trust-bar {
+      padding: 3rem 4rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-label {
+      text-align: center; font-size: 0.72rem; font-weight: 400;
+      color: var(--text-muted); letter-spacing: 0.1em; margin-bottom: 2rem;
+      text-transform: uppercase;
+    }
+    .trust-logos {
+      display: flex; align-items: center; justify-content: center;
+      gap: 3.5rem; flex-wrap: wrap;
+    }
+    .trust-logo-item {
+      font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.85rem;
+      color: rgba(225,176,114,0.2); letter-spacing: 0.08em;
+      text-transform: uppercase; white-space: nowrap; transition: color 0.2s;
+    }
+    .trust-logo-item:hover { color: rgba(225,176,114,0.45); }
+
+    /* FEATURE CARDS */
+    .feature-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.75rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .feature-card:hover { border-color: rgba(225,176,114,0.3); transform: translateY(-2px); }
+    .feature-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
+    }
+
+    /* ORB RINGS */
+    .orb-container {
+      position: relative; width: 100%; height: 500px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .orb-ring {
+      position: absolute; border-radius: 50%; border: 1px solid; pointer-events: none;
+    }
+    .orb-ring-1 {
+      width: 620px; height: 620px; border-color: rgba(225,176,114,0.12);
+      box-shadow: 0 0 80px rgba(225,176,114,0.05), inset 0 0 80px rgba(225,176,114,0.03);
+      transform: rotate(-20deg) scaleY(0.45);
+    }
+    .orb-ring-2 {
+      width: 480px; height: 480px; border-color: rgba(241,220,162,0.18);
+      box-shadow: 0 0 60px rgba(241,220,162,0.07), inset 0 0 60px rgba(241,220,162,0.04);
+      transform: rotate(-15deg) scaleY(0.45);
+    }
+    .orb-ring-3 {
+      width: 360px; height: 360px; border-color: rgba(225,176,114,0.25);
+      box-shadow: 0 0 50px rgba(225,176,114,0.12), inset 0 0 50px rgba(225,176,114,0.06);
+      transform: rotate(-10deg) scaleY(0.45);
+    }
+    .orb-ring-4 {
+      width: 240px; height: 240px; border-color: rgba(200,148,60,0.32);
+      box-shadow: 0 0 40px rgba(200,148,60,0.18), inset 0 0 40px rgba(200,148,60,0.09);
+      transform: rotate(-5deg) scaleY(0.45);
+    }
+    .orb-ring-5 {
+      width: 750px; height: 750px; border-color: rgba(241,220,162,0.06);
+      box-shadow: 0 0 100px rgba(241,220,162,0.03);
+      transform: rotate(-25deg) scaleY(0.45);
+    }
+    .orb-center-glow {
+      position: absolute; width: 200px; height: 80px;
+      background: radial-gradient(ellipse, rgba(225,176,114,0.35) 0%, rgba(200,148,60,0.15) 50%, transparent 80%);
+      filter: blur(20px);
+    }
+    .orb-stat-text { position: relative; z-index: 10; text-align: center; }
+    .orb-stat-number {
+      font-family: 'JetBrains Mono', monospace; font-weight: 800;
+      font-size: clamp(3.5rem, 7vw, 6rem); line-height: 1; letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .orb-stat-desc { font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.75rem; max-width: 280px; }
+
+    /* VIDEO PLAYER */
+    .video-player-mock {
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      background: #0c0b08; box-shadow: 0 60px 100px rgba(0,0,0,0.7);
+    }
+    .video-player-content { position: relative; aspect-ratio: 16/9; background: #09080a; overflow: hidden; }
+    .video-controls {
+      background: #111008; padding: 0.75rem 1.25rem;
+      display: flex; align-items: center; gap: 1rem; border-top: 1px solid var(--border);
+    }
+    .video-progress {
+      flex: 1; height: 3px; background: rgba(225,176,114,0.12);
+      border-radius: 2px; position: relative; overflow: hidden;
+    }
+    .video-progress-fill {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 35%;
+      background: var(--gold); border-radius: 2px;
+    }
+    .video-btn {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(225,176,114,0.08);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-primary); font-size: 0.7rem; cursor: pointer; flex-shrink: 0;
+    }
+    .video-timecode {
+      font-size: 0.7rem; font-weight: 400; color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace; white-space: nowrap;
+    }
+
+    /* IMAGE MOSAIC */
+    .image-mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .mosaic-item {
+      border-radius: 10px; overflow: hidden; background: #111006; position: relative;
+    }
+    .mosaic-item:hover img { transform: scale(1.04); }
+    .mosaic-item.span-2 { grid-column: span 2; }
+
+    /* PRICING */
+    .pricing-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem; position: relative;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .pricing-card:hover { border-color: rgba(225,176,114,0.3); transform: translateY(-3px); }
+    .pricing-card.featured {
+      border-color: rgba(225,176,114,0.45);
+      background: linear-gradient(140deg, #1e1a0e 0%, #1a1814 80%);
+    }
+    .pricing-card.featured::before {
+      content: 'Most popular'; position: absolute; top: -1px; left: 50%;
+      transform: translateX(-50%); background: var(--gold); color: #0e0d0b;
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em;
+      padding: 0.3rem 0.9rem; border-radius: 0 0 8px 8px;
+      font-family: 'JetBrains Mono', monospace; text-transform: uppercase;
+    }
+    .pricing-tier { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .pricing-price { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 2.5rem; letter-spacing: -0.03em; color: var(--text-primary); line-height: 1; margin-bottom: 0.25rem; }
+    .pricing-period { font-size: 0.73rem; font-weight: 300; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .pricing-divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+    .pricing-feature { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.75rem; line-height: 1.5; }
+    .pricing-check { width: 16px; height: 16px; border-radius: 50%; background: rgba(225,176,114,0.14); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 0.6rem; flex-shrink: 0; margin-top: 2px; }
+    .btn-pricing { width: 100%; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700; text-align: center; cursor: pointer; transition: all 0.2s; text-decoration: none; display: block; margin-top: 1.5rem; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+    .btn-pricing-outline { background: transparent; border: 1px solid rgba(225,176,114,0.22); color: var(--text-secondary); }
+    .btn-pricing-outline:hover { background: rgba(225,176,114,0.06); border-color: rgba(225,176,114,0.42); color: var(--text-primary); }
+    .btn-pricing-solid { background: var(--gold); border: 1px solid var(--gold); color: #0e0d0b; }
+    .btn-pricing-solid:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-1px); }
+
+    /* LAYOUT HELPERS */
+    .section { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
+    .section-full { padding: 7rem 0; }
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+
+    /* FOOTER */
+    .footer { border-top: 1px solid var(--border); padding: 4rem; max-width: 1200px; margin: 0 auto; }
+    .footer-links a { font-size: 0.75rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; display: block; margin-bottom: 0.6rem; }
+    .footer-links a:hover { color: var(--text-secondary); }
+    .footer-col-title { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+
+    /* REVIEW MOCK */
+    .review-mock { border-radius: 16px; overflow: hidden; border: 1px solid rgba(225,176,114,0.1); background: #111006; box-shadow: 0 60px 100px rgba(0,0,0,0.6); }
+    .review-mock-top { background: #1a1810; height: 40px; display: flex; align-items: center; padding: 0 1rem; gap: 6px; border-bottom: 1px solid rgba(225,176,114,0.08); }
+    .review-mock-body { display: grid; grid-template-columns: 1fr 260px; }
+    .review-mock-video { position: relative; aspect-ratio: 4/3; background: #0a0908; overflow: hidden; }
+    .review-timecode-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 36px; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); display: flex; align-items: center; padding: 0 1rem; gap: 0.75rem; }
+    .review-sidebar { background: #131208; border-left: 1px solid rgba(225,176,114,0.08); padding: 1rem; overflow: hidden; }
+    .review-comment { background: rgba(225,176,114,0.04); border: 1px solid rgba(225,176,114,0.1); border-radius: 8px; padding: 0.75rem; margin-bottom: 0.6rem; }
+    .review-comment-user { font-size: 0.68rem; font-weight: 700; color: rgba(242,254,247,0.9); margin-bottom: 0.3rem; }
+    .review-comment-text { font-size: 0.68rem; font-weight: 300; color: rgba(225,176,114,0.65); line-height: 1.6; }
+    .review-comment-time { font-size: 0.6rem; color: var(--gold); margin-top: 0.3rem; }
+
+    /* WORKFLOW MOCK */
+    .workflow-mock { border-radius: 16px; overflow: hidden; border: 1px solid rgba(225,176,114,0.1); background: #111006; box-shadow: 0 60px 100px rgba(0,0,0,0.6); }
+    .workflow-mock-top { background: #1a1810; height: 40px; display: flex; align-items: center; padding: 0 1rem; gap: 6px; border-bottom: 1px solid rgba(225,176,114,0.08); }
+    .workflow-mock-body { display: grid; grid-template-columns: 200px 1fr; height: 360px; }
+    .workflow-mock-nav { background: #131208; border-right: 1px solid rgba(225,176,114,0.08); padding: 0.75rem; }
+    .workflow-nav-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem; border-radius: 5px; font-size: 0.72rem; color: rgba(225,176,114,0.45); margin-bottom: 2px; }
+    .workflow-nav-item.active { background: rgba(225,176,114,0.12); color: rgba(241,220,162,0.92); }
+    .workflow-content { padding: 1rem; background: #100f07; }
+    .workflow-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 0.75rem; }
+    .workflow-thumb { border-radius: 6px; overflow: hidden; background: #1a1810; aspect-ratio: 16/10; border: 1px solid rgba(225,176,114,0.1); position: relative; }
+
+    /* CTA */
+    .cta-section { text-align: center; padding: 8rem 4rem; position: relative; overflow: hidden; }
+    .cta-glow { position: absolute; width: 600px; height: 300px; left: 50%; top: 50%; transform: translate(-50%, -50%); background: radial-gradient(ellipse, rgba(225,176,114,0.1) 0%, rgba(200,148,60,0.05) 50%, transparent 80%); pointer-events: none; }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(225,176,114,0.2); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(225,176,114,0.35); }
+
+    /* ETHEREAL SHADOW COMPONENT */
+    .ethereal-container {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .ethereal-inner {
+      position: absolute;
+      inset: -100px;
+      filter: url(#ethereal-filter) blur(4px);
+    }
+    .ethereal-mask {
+      background-color: rgba(225, 176, 114, 0.68);
+      mask-image: url('https://framerusercontent.com/images/ceBGguIpUU8luwByxuQz79t7To.png');
+      -webkit-mask-image: url('https://framerusercontent.com/images/ceBGguIpUU8luwByxuQz79t7To.png');
+      mask-size: cover;
+      -webkit-mask-size: cover;
+      mask-repeat: no-repeat;
+      -webkit-mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-position: center;
+      width: 100%;
+      height: 100%;
+    }
+    .ethereal-noise {
+      position: absolute;
+      inset: 0;
+      background-image: url("https://framerusercontent.com/images/g0QcWrxr87K0ufOxIUFBakwYA8.png");
+      background-size: 240px;
+      background-repeat: repeat;
+      opacity: 0.22;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <img src="brand_assets/logo.png" alt="Operator AI">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#workflow">Workflow</a></li>
+    <li><a href="#automation">Automation</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#">Enterprise</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#" class="btn-ghost">Sign in</a>
+    <a href="#" class="btn-primary">Claim Offer</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow-warm"></div>
+  <div class="hero-glow-gold"></div>
+
+  <!-- ETHEREAL SHADOW EFFECT — ported from React component to vanilla SVG/JS -->
+  <svg style="position:absolute;width:0;height:0;" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="ethereal-filter" color-interpolation-filters="sRGB">
+        <feTurbulence result="undulation" numOctaves="2" baseFrequency="0.0005,0.002" seed="0" type="turbulence"/>
+        <feColorMatrix id="ethereal-hue" in="undulation" type="hueRotate" values="180"/>
+        <feColorMatrix in="dist" result="circulation" type="matrix" values="4 0 0 0 1  4 0 0 0 1  4 0 0 0 1  1 0 0 0 0"/>
+        <feDisplacementMap in="SourceGraphic" in2="circulation" scale="100" result="dist"/>
+        <feDisplacementMap in="dist" in2="undulation" scale="100" result="output"/>
+      </filter>
+    </defs>
+  </svg>
+  <div class="ethereal-container">
+    <div class="ethereal-inner">
+      <div class="ethereal-mask"></div>
+    </div>
+    <div class="ethereal-noise"></div>
+    <!-- Directional gradient: keeps left/text side dark for readability, fades out on right -->
+    <div style="position:absolute;inset:0;background:linear-gradient(105deg, rgba(14,13,11,0.78) 0%, rgba(14,13,11,0.42) 38%, rgba(14,13,11,0.14) 65%, rgba(14,13,11,0.04) 100%);"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <h1 class="display-xl" style="margin-bottom:1.5rem;text-shadow:0 2px 48px rgba(14,13,11,0.9),0 8px 80px rgba(14,13,11,0.7);">The AI that runs<br>your operations<br>on autopilot.</h1>
+      <p class="body-lg" style="max-width:440px;text-shadow:0 1px 24px rgba(14,13,11,0.95),0 4px 48px rgba(14,13,11,0.8);">Deploy intelligent agents that automate complex workflows, make smart decisions, and execute tasks — so your team can focus on what matters.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-hero-primary">Claim Offer</a>
+        <a href="#" class="btn-hero-ghost">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <circle cx="7" cy="7" r="6.5" stroke="currentColor" stroke-opacity="0.5"/>
+            <path d="M5.5 4.5L9.5 7L5.5 9.5V4.5Z" fill="currentColor"/>
+          </svg>
+          See it in action
+        </a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="product-mock-hero">
+        <div class="mock-titlebar">
+          <div class="mock-dot red"></div>
+          <div class="mock-dot yellow"></div>
+          <div class="mock-dot green"></div>
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+            <div style="background:rgba(225,176,114,0.06);border:1px solid rgba(225,176,114,0.12);border-radius:5px;padding:0.2rem 1.5rem;font-size:0.62rem;color:var(--text-muted);letter-spacing:0.06em;">operator.ai — dashboard</div>
+          </div>
+        </div>
+        <div class="mock-body">
+          <div class="mock-sidebar">
+            <div class="mock-sidebar-section">Workflows</div>
+            <div class="mock-sidebar-item active">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" opacity="0.8"><circle cx="5" cy="5" r="3.5"/></svg>
+              Lead Qualification
+            </div>
+            <div class="mock-sidebar-item">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" opacity="0.4"><circle cx="5" cy="5" r="3.5"/></svg>
+              Customer Onboarding
+            </div>
+            <div class="mock-sidebar-item">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" opacity="0.4"><circle cx="5" cy="5" r="3.5"/></svg>
+              Support Routing
+            </div>
+            <div class="mock-sidebar-section">Agents</div>
+            <div class="mock-sidebar-item">
+              <div style="width:10px;height:10px;border-radius:50%;background:var(--gold);opacity:0.8;flex-shrink:0;"></div>
+              Sales Agent
+            </div>
+            <div class="mock-sidebar-item">
+              <div style="width:10px;height:10px;border-radius:50%;background:rgba(241,220,162,0.6);flex-shrink:0;"></div>
+              Support Agent
+            </div>
+            <div class="mock-sidebar-item">
+              <div style="width:10px;height:10px;border-radius:50%;background:rgba(200,148,60,0.6);flex-shrink:0;"></div>
+              Data Agent
+            </div>
+          </div>
+          <div class="mock-content">
+            <div class="mock-toolbar">
+              <div class="mock-toolbar-btn active">Active</div>
+              <div class="mock-toolbar-btn">Pending</div>
+              <div class="mock-toolbar-btn">Completed</div>
+              <div style="margin-left:auto;display:flex;gap:4px;">
+                <div style="width:22px;height:22px;border-radius:4px;background:rgba(225,176,114,0.05);border:1px solid var(--border);"></div>
+                <div style="width:22px;height:22px;border-radius:4px;background:rgba(225,176,114,0.05);border:1px solid var(--border);"></div>
+              </div>
+            </div>
+            <div class="mock-grid">
+              <div class="mock-thumb featured" style="height:240px;background:linear-gradient(135deg,#1e1806 0%,#120f04 100%);">
+                <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 55% 45%, rgba(225,176,114,0.42) 0%, rgba(180,130,50,0.22) 40%, rgba(80,50,10,0.12) 70%, transparent 100%);"></div>
+                <div class="mock-thumb-overlay"></div>
+                <div class="mock-thumb-badge">RUNNING · 2.4k/h</div>
+                <div style="position:absolute;top:8px;right:8px;background:rgba(225,176,114,0.9);border-radius:3px;padding:1px 6px;font-size:0.52rem;font-weight:700;color:#0e0d0b;letter-spacing:0.07em;font-family:'JetBrains Mono',monospace;">ACTIVE</div>
+                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.1;">
+                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#e1b072" stroke-width="2"/><path d="M14 13L28 20L14 27V13Z" fill="#e1b072"/></svg>
+                </div>
+              </div>
+              <div class="mock-thumb" style="height:115px;background:linear-gradient(135deg,#141206 0%,#0e0c04 100%);">
+                <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 40% 50%, rgba(180,140,60,0.32) 0%, transparent 70%);"></div>
+                <div class="mock-thumb-overlay"></div>
+                <div class="mock-thumb-badge">847 processed</div>
+              </div>
+              <div class="mock-thumb" style="height:115px;background:linear-gradient(135deg,#0e1008 0%,#0a0c06 100%);">
+                <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, rgba(140,160,50,0.22) 0%, transparent 70%);"></div>
+                <div class="mock-thumb-overlay"></div>
+                <div style="position:absolute;top:6px;right:6px;background:rgba(241,220,162,0.85);border-radius:3px;padding:1px 5px;font-size:0.52rem;font-weight:700;color:#0e0d0b;letter-spacing:0.07em;font-family:'JetBrains Mono',monospace;">DONE</div>
+              </div>
+              <div class="mock-thumb" style="height:115px;background:linear-gradient(135deg,#100e06 0%,#0c0a04 100%);">
+                <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%, rgba(160,120,30,0.28) 0%, transparent 70%);"></div>
+                <div class="mock-thumb-overlay"></div>
+                <div class="mock-thumb-badge">In queue</div>
+              </div>
+              <div class="mock-thumb" style="height:115px;background:linear-gradient(135deg,#160e04 0%,#100a02 100%);">
+                <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%, rgba(200,120,20,0.28) 0%, transparent 70%);"></div>
+                <div class="mock-thumb-overlay"></div>
+                <div class="mock-thumb-badge">Scheduled</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div style="max-width:1200px;margin:0 auto;">
+    <p class="trust-label">Trusted by operators at forward-thinking companies</p>
+    <div class="trust-logos">
+      <span class="trust-logo-item">Salesforce</span>
+      <span class="trust-logo-item">HubSpot</span>
+      <span class="trust-logo-item">Stripe</span>
+      <span class="trust-logo-item">Notion</span>
+      <span class="trust-logo-item">Linear</span>
+      <span class="trust-logo-item">Vercel</span>
+      <span class="trust-logo-item">Figma</span>
+      <span class="trust-logo-item">Loom</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE INTRO -->
+<section class="section" id="features">
+  <div style="max-width:600px;margin-bottom:4rem;">
+    <div class="section-label">What Operator AI does</div>
+    <h2 class="display-lg">Operator AI handles the work you don't have time for.</h2>
+    <p class="body-lg" style="margin-top:1.25rem;">Deploy intelligent agents that operate your business workflows end-to-end — from lead capture to customer delivery.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;">
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(225,176,114,0.12);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#e1b072" stroke-width="1.5"/><path d="M7 10L9 12L13 8" stroke="#e1b072" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3 style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.875rem;margin-bottom:0.6rem;letter-spacing:-0.01em;">Automate instantly</h3>
+      <p class="body-md">Launch AI agents that handle complex multi-step workflows in minutes, not months.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(241,220,162,0.08);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 6h12M4 10h8M4 14h10" stroke="#f1dca2" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <h3 style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.875rem;margin-bottom:0.6rem;letter-spacing:-0.01em;">Decide intelligently</h3>
+      <p class="body-md">Context-aware routing and decision trees that adapt to your business rules in real time.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(200,148,60,0.1);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="#c8943c" stroke-width="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="#c8943c" stroke-width="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="#c8943c" stroke-width="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="#c8943c" stroke-width="1.5"/></svg>
+      </div>
+      <h3 style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.875rem;margin-bottom:0.6rem;letter-spacing:-0.01em;">Integrate seamlessly</h3>
+      <p class="body-md">Connect your existing stack — CRM, email, Slack, databases — with zero engineering lift.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(225,176,114,0.1);">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 14L8 10L11 13L15 8" stroke="#e1b072" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="4" width="16" height="13" rx="2" stroke="#e1b072" stroke-width="1.5"/></svg>
+      </div>
+      <h3 style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.875rem;margin-bottom:0.6rem;letter-spacing:-0.01em;">Monitor precisely</h3>
+      <p class="body-md">Full observability into every agent action, decision, and outcome — with complete audit trails.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW SECTION -->
+<section style="max-width:1200px;margin:0 auto;padding:0 4rem 7rem;" id="workflow">
+  <div class="section-label">Streamline your process</div>
+  <h2 class="display-lg" style="max-width:560px;margin-bottom:3.5rem;">Remove the bottlenecks that slow your operations down.</h2>
+  <div class="workflow-mock">
+    <div class="workflow-mock-top">
+      <div class="mock-dot red"></div>
+      <div class="mock-dot yellow"></div>
+      <div class="mock-dot green"></div>
+      <div style="margin-left:1rem;display:flex;align-items:center;gap:0.5rem;">
+        <div style="height:18px;width:100px;background:rgba(225,176,114,0.05);border:1px solid var(--border);border-radius:3px;"></div>
+        <div style="height:18px;width:60px;background:rgba(225,176,114,0.05);border:1px solid var(--border);border-radius:3px;"></div>
+      </div>
+    </div>
+    <div class="workflow-mock-body">
+      <div class="workflow-mock-nav">
+        <div style="font-size:0.6rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.5rem;margin-top:0.5rem;padding:0 0.25rem;">My Pipelines</div>
+        <div class="workflow-nav-item active">⚡ Lead Ops</div>
+        <div class="workflow-nav-item">⚡ Sales Pipeline</div>
+        <div class="workflow-nav-item">⚡ Onboarding</div>
+        <div class="workflow-nav-item">⚡ Support Triage</div>
+        <div class="workflow-nav-item">⚡ Billing Ops</div>
+        <div style="font-size:0.6rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.5rem;margin-top:1rem;padding:0 0.25rem;">Shared</div>
+        <div class="workflow-nav-item">👥 Team Automations</div>
+        <div class="workflow-nav-item">👥 Client Workflows</div>
+      </div>
+      <div class="workflow-content">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+          <div style="display:flex;gap:6px;">
+            <div style="font-size:0.65rem;color:var(--text-muted);background:rgba(225,176,114,0.05);border:1px solid var(--border);border-radius:4px;padding:0.25rem 0.6rem;font-family:'JetBrains Mono',monospace;">Deploy</div>
+            <div style="font-size:0.65rem;color:var(--gold);background:rgba(225,176,114,0.12);border:1px solid rgba(225,176,114,0.28);border-radius:4px;padding:0.25rem 0.6rem;font-family:'JetBrains Mono',monospace;">Grid</div>
+            <div style="font-size:0.65rem;color:var(--text-muted);background:rgba(225,176,114,0.05);border:1px solid var(--border);border-radius:4px;padding:0.25rem 0.6rem;font-family:'JetBrains Mono',monospace;">List</div>
+          </div>
+          <div style="font-size:0.65rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">12 active agents</div>
+        </div>
+        <div class="workflow-grid">
+          <div class="workflow-thumb" style="background:linear-gradient(135deg,#1e1806,#120f04);"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(225,176,114,0.38) 0%,transparent 70%);"></div></div>
+          <div class="workflow-thumb" style="background:linear-gradient(135deg,#141206,#0e0c04);"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(180,140,50,0.32) 0%,transparent 70%);"></div></div>
+          <div class="workflow-thumb" style="background:linear-gradient(135deg,#100e06,#0c0a04);"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(200,160,60,0.28) 0%,transparent 70%);"></div></div>
+          <div class="workflow-thumb" style="background:linear-gradient(135deg,#0e0c06,#0a0804);"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(160,120,40,0.32) 0%,transparent 70%);"></div></div>
+          <div class="workflow-thumb" style="background:linear-gradient(135deg,#1a1408,#120f06);"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(210,150,40,0.32) 0%,transparent 70%);"></div></div>
+          <div class="workflow-thumb" style="background:linear-gradient(135deg,#0c1008,#080c06);"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(120,160,50,0.25) 0%,transparent 70%);"></div></div>
+          <div class="workflow-thumb" style="background:linear-gradient(135deg,#161208,#100e06);"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(180,130,30,0.32) 0%,transparent 70%);"></div></div>
+          <div class="workflow-thumb" style="background:linear-gradient(135deg,#100e08,#0c0a06);"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(140,110,40,0.28) 0%,transparent 70%);"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAT 1 — ORB RINGS -->
+<div style="position:relative;overflow:hidden;padding:2rem 0;">
+  <div class="orb-container">
+    <div class="orb-center-glow"></div>
+    <div class="orb-ring orb-ring-5"></div>
+    <div class="orb-ring orb-ring-1"></div>
+    <div class="orb-ring orb-ring-2"></div>
+    <div class="orb-ring orb-ring-3"></div>
+    <div class="orb-ring orb-ring-4"></div>
+    <div class="orb-stat-text">
+      <div class="section-label" style="justify-content:center;margin-bottom:1rem;">Proven results</div>
+      <div class="orb-stat-number">10x</div>
+      <p class="orb-stat-desc" style="margin:0 auto;margin-top:0.75rem;">faster execution on operational workflows vs. manual processes</p>
+      <a href="#" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:1.5rem;font-size:0.825rem;font-weight:500;color:var(--gold);text-decoration:none;">Read the case study →</a>
+    </div>
+  </div>
+</div>
+
+<!-- DEPLOY / ORGANIZE SECTION -->
+<section class="section" id="automation">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;">
+    <div>
+      <div class="section-label">Deploy & organize</div>
+      <h2 class="display-lg" style="margin-bottom:1.5rem;">Deploy agents, organize logic, and ship automation in hours.</h2>
+      <p class="body-lg" style="margin-bottom:2rem;">From trigger to action, every step runs in one connected system. Intelligent branching means nothing falls through the cracks.</p>
+      <ul style="list-style:none;">
+        <li style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1rem;">
+          <div style="width:20px;height:20px;border-radius:50%;background:rgba(225,176,114,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#e1b072" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="body-md">Automatic version control — track every agent update and rollback instantly</span>
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1rem;">
+          <div style="width:20px;height:20px;border-radius:50%;background:rgba(225,176,114,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#e1b072" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="body-md">Smart pipelines that route tasks by priority, context, or custom rules</span>
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1rem;">
+          <div style="width:20px;height:20px;border-radius:50%;background:rgba(225,176,114,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#e1b072" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="body-md">Real-time execution logs — full visibility, zero guesswork</span>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#0e0d08;box-shadow:0 60px 100px rgba(0,0,0,0.6);">
+        <div style="height:38px;background:#1a1810;display:flex;align-items:center;padding:0 1rem;gap:6px;border-bottom:1px solid var(--border);">
+          <div class="mock-dot red"></div><div class="mock-dot yellow"></div><div class="mock-dot green"></div>
+        </div>
+        <div style="padding:1.25rem;background:#0f0e08;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+            <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.825rem;color:var(--text-primary);">Lead Ops Pipeline</div>
+            <div style="font-size:0.65rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">12 agents · 4.2k/day</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+            <div style="border-radius:8px;overflow:hidden;background:#1a1810;aspect-ratio:4/3;border:1px solid var(--border);position:relative;">
+              <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(225,176,114,0.32) 0%,transparent 70%);"></div>
+              <div style="position:absolute;bottom:5px;right:6px;background:rgba(225,176,114,0.88);border-radius:3px;padding:1px 5px;font-size:0.52rem;font-weight:700;color:#0e0d0b;letter-spacing:0.07em;font-family:'JetBrains Mono',monospace;">ACTIVE</div>
+            </div>
+            <div style="border-radius:8px;overflow:hidden;background:#1a1810;aspect-ratio:4/3;border:1px solid var(--border);position:relative;">
+              <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(200,148,60,0.28) 0%,transparent 70%);"></div>
+              <div style="position:absolute;bottom:5px;right:6px;background:rgba(241,220,162,0.85);border-radius:3px;padding:1px 5px;font-size:0.52rem;font-weight:700;color:#0e0d0b;letter-spacing:0.07em;font-family:'JetBrains Mono',monospace;">QUEUE</div>
+            </div>
+            <div style="border-radius:8px;overflow:hidden;background:#1a1810;aspect-ratio:4/3;border:1px solid var(--border);position:relative;">
+              <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(170,130,40,0.22) 0%,transparent 70%);"></div>
+            </div>
+            <div style="border-radius:8px;overflow:hidden;background:#1a1810;aspect-ratio:4/3;border:1px solid var(--border);">
+              <div style="background:radial-gradient(ellipse at 50% 45%,rgba(160,120,30,0.25) 0%,transparent 70%);height:100%;"></div>
+            </div>
+            <div style="border-radius:8px;overflow:hidden;background:#1a1810;aspect-ratio:4/3;border:1px solid var(--border);">
+              <div style="background:radial-gradient(ellipse at 50% 45%,rgba(140,100,20,0.22) 0%,transparent 70%);height:100%;"></div>
+            </div>
+            <div style="border-radius:8px;display:flex;align-items:center;justify-content:center;background:#1a1810;aspect-ratio:4/3;border:1px dashed rgba(225,176,114,0.15);cursor:pointer;">
+              <span style="font-size:1.25rem;color:var(--text-muted);">+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MONITOR SECTION -->
+<section class="section" id="review">
+  <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:center;">
+    <div>
+      <div class="section-label">Monitor & analyze</div>
+      <h2 class="display-lg" style="margin-bottom:1.5rem;">Monitor every agent with full accuracy and control.</h2>
+      <p class="body-lg" style="margin-bottom:2rem;">Real-time observability lets your team see exactly what agents are doing, where they're stuck, and what outcomes they're driving — no black boxes.</p>
+      <ul style="list-style:none;">
+        <li style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1rem;">
+          <div style="width:20px;height:20px;border-radius:50%;background:rgba(225,176,114,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#e1b072" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="body-md">Step-by-step execution traces linked to exact decision points</span>
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1rem;">
+          <div style="width:20px;height:20px;border-radius:50%;background:rgba(225,176,114,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#e1b072" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="body-md">Annotation tools — flag agent outputs for human review or correction</span>
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1rem;">
+          <div style="width:20px;height:20px;border-radius:50%;background:rgba(225,176,114,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#e1b072" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="body-md">Version comparisons — A/B test agent logic and measure real impact</span>
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1rem;">
+          <div style="width:20px;height:20px;border-radius:50%;background:rgba(225,176,114,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#e1b072" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="body-md">One-click approvals with full audit trail and timestamps</span>
+        </li>
+      </ul>
+      <a href="#" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:0.75rem;font-size:0.825rem;font-weight:500;color:var(--gold);text-decoration:none;">Learn more about monitoring →</a>
+    </div>
+    <div>
+      <div class="review-mock">
+        <div class="review-mock-top">
+          <div class="mock-dot red"></div>
+          <div class="mock-dot yellow"></div>
+          <div class="mock-dot green"></div>
+          <div style="margin-left:1rem;font-size:0.65rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">Agent Monitor · lead-qualifier-v3</div>
+        </div>
+        <div class="review-mock-body">
+          <div class="review-mock-video">
+            <div style="position:absolute;inset:0;background:linear-gradient(135deg,#141208 0%,#0e0c06 100%);"></div>
+            <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%, rgba(225,176,114,0.42) 0%, rgba(180,130,50,0.22) 35%, rgba(80,50,10,0.12) 60%, transparent 80%);"></div>
+            <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:80px;height:80px;border-radius:50%;background:radial-gradient(ellipse,rgba(225,176,114,0.35) 0%,rgba(180,130,50,0.18) 50%,transparent 80%);filter:blur(8px);"></div>
+            <div class="review-timecode-bar">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="#e1b072" opacity="0.7"><path d="M3 2.5L11 7L3 11.5V2.5Z"/></svg>
+              <div class="video-progress" style="flex:1;">
+                <div class="video-progress-fill"></div>
+              </div>
+              <span style="font-size:0.6rem;color:rgba(225,176,114,0.6);font-family:'JetBrains Mono',monospace;">step 4/9 · 00:02:14</span>
+            </div>
+          </div>
+          <div class="review-sidebar">
+            <div style="font-size:0.65rem;font-weight:700;color:var(--text-secondary);margin-bottom:0.75rem;font-family:'JetBrains Mono',monospace;">Activity <span style="color:var(--text-muted);font-weight:300;">(7)</span></div>
+            <div class="review-comment">
+              <div class="review-comment-user">Lead Ingestion</div>
+              <div class="review-comment-text">Parsed 847 leads from HubSpot. Enrichment complete.</div>
+              <div class="review-comment-time">step 1 · ✓ done</div>
+            </div>
+            <div class="review-comment">
+              <div class="review-comment-user">Qualification Agent</div>
+              <div class="review-comment-text">Scored 312 leads as high-priority. Routing to sales pipeline.</div>
+              <div class="review-comment-time">step 3 · ✓ done</div>
+            </div>
+            <div class="review-comment" style="border-color:rgba(225,176,114,0.25);">
+              <div class="review-comment-user" style="color:var(--gold);">Outreach Agent</div>
+              <div class="review-comment-text">Personalizing email sequences. 89 sent, 223 queued.</div>
+              <div class="review-comment-time">step 4 · running</div>
+            </div>
+            <div style="margin-top:0.75rem;background:rgba(225,176,114,0.04);border:1px solid var(--border);border-radius:6px;padding:0.5rem 0.75rem;font-size:0.65rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">Add a note...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAT 2 — ORB RINGS -->
+<div style="position:relative;overflow:hidden;">
+  <div class="orb-container" style="height:440px;">
+    <div class="orb-center-glow" style="background:radial-gradient(ellipse,rgba(241,220,162,0.28) 0%,rgba(225,176,114,0.12) 50%,transparent 80%);"></div>
+    <div class="orb-ring orb-ring-5" style="border-color:rgba(241,220,162,0.05);"></div>
+    <div class="orb-ring orb-ring-1" style="border-color:rgba(241,220,162,0.12);box-shadow:0 0 80px rgba(241,220,162,0.05);"></div>
+    <div class="orb-ring orb-ring-2" style="border-color:rgba(225,176,114,0.18);box-shadow:0 0 60px rgba(225,176,114,0.08);"></div>
+    <div class="orb-ring orb-ring-3" style="border-color:rgba(241,220,162,0.25);box-shadow:0 0 50px rgba(241,220,162,0.12);"></div>
+    <div class="orb-ring orb-ring-4" style="border-color:rgba(200,148,60,0.32);box-shadow:0 0 40px rgba(200,148,60,0.18);"></div>
+    <div class="orb-stat-text">
+      <div class="section-label" style="justify-content:center;margin-bottom:1rem;">Operational efficiency</div>
+      <div class="orb-stat-number">85%</div>
+      <p class="orb-stat-desc" style="margin:0 auto;margin-top:0.75rem;">reduction in manual operations reported by Operator AI customers</p>
+      <a href="#" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:1.5rem;font-size:0.825rem;font-weight:500;color:var(--gold-light);text-decoration:none;">See the data →</a>
+    </div>
+  </div>
+</div>
+
+<!-- SCALE / DEPLOY SECTION -->
+<section class="section">
+  <div style="max-width:680px;margin:0 auto;text-align:center;margin-bottom:3.5rem;">
+    <div class="section-label" style="justify-content:center;">Scale</div>
+    <h2 class="display-lg">Scale operations securely, easily, and confidently.</h2>
+    <p class="body-lg" style="margin-top:1.25rem;">Deploy agents to production with one click. Enterprise-grade security, SOC 2 compliant, with full data isolation and control.</p>
+  </div>
+  <div class="video-player-mock">
+    <div class="video-player-content">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#141208 0%,#0a0904 100%);"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 40% 40%,rgba(225,176,114,0.18) 0%,transparent 60%);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+        <div style="width:64px;height:64px;border-radius:50%;background:rgba(225,176,114,0.1);backdrop-filter:blur(12px);border:1px solid rgba(225,176,114,0.28);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="#e1b072"><path d="M6 4L16 10L6 16V4Z"/></svg>
+        </div>
+      </div>
+      <div style="position:absolute;top:1rem;right:1rem;background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);border:1px solid rgba(225,176,114,0.15);border-radius:8px;padding:0.4rem 0.75rem;font-size:0.65rem;color:rgba(225,176,114,0.82);font-family:'JetBrains Mono',monospace;">🔒 SOC 2 Secure</div>
+    </div>
+    <div class="video-controls">
+      <div class="video-btn">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M2 2L8 5L2 8V2Z"/></svg>
+      </div>
+      <div class="video-progress">
+        <div class="video-progress-fill"></div>
+      </div>
+      <span class="video-timecode">00:35 / 01:47</span>
+      <div style="display:flex;gap:6px;margin-left:auto;">
+        <div class="video-btn" style="border-radius:4px;width:auto;padding:0 8px;font-size:0.6rem;font-weight:700;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">HD</div>
+        <div class="video-btn" style="border-radius:4px;width:auto;padding:0 8px;font-size:0.6rem;font-weight:700;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">4K</div>
+        <div class="video-btn">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1H4M1 1V4M9 1H6M9 1V4M1 9H4M1 9V6M9 9H6M9 9V6"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES + MOSAIC GRID -->
+<section class="section-full" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <h2 class="display-lg">See how Operator AI is transforming<br>how businesses operate.</h2>
+      <a href="#" style="display:inline-flex;align-items:center;gap:0.5rem;margin-top:1.25rem;font-size:0.85rem;font-weight:400;color:var(--text-secondary);text-decoration:none;">Explore customer stories →</a>
+    </div>
+    <div class="image-mosaic">
+      <div class="mosaic-item span-2" style="height:280px;">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1e1806 0%,#120f04 100%);"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 40% 40%,rgba(225,176,114,0.32) 0%,transparent 60%);"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.15) 50%,transparent 100%);"></div>
+        <div style="position:absolute;bottom:1rem;left:1rem;">
+          <div style="font-size:0.62rem;font-weight:700;color:rgba(225,176,114,0.6);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.3rem;font-family:'JetBrains Mono',monospace;">Sales Automation</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.95rem;color:white;">Scaled pipeline 3x without hiring</div>
+        </div>
+      </div>
+      <div class="mosaic-item" style="height:280px;">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#141208 0%,#0e0c06 100%);"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(200,148,60,0.28) 0%,transparent 60%);"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 60%);"></div>
+        <div style="position:absolute;bottom:1rem;left:1rem;">
+          <div style="font-size:0.62rem;font-weight:700;color:rgba(225,176,114,0.5);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.3rem;font-family:'JetBrains Mono',monospace;">Customer Ops</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.875rem;color:white;">Onboarding time cut by 70%</div>
+        </div>
+      </div>
+      <div class="mosaic-item" style="height:280px;">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#100e06 0%,#0a0904 100%);"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(180,140,40,0.22) 0%,transparent 60%);"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 60%);"></div>
+        <div style="position:absolute;bottom:1rem;left:1rem;">
+          <div style="font-size:0.62rem;font-weight:700;color:rgba(225,176,114,0.5);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.3rem;font-family:'JetBrains Mono',monospace;">Finance Ops</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.875rem;color:white;">Invoice processing automated</div>
+        </div>
+      </div>
+      <div class="mosaic-item" style="height:160px;">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#160e04 0%,#100a02 100%);"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(200,120,20,0.28) 0%,transparent 70%);"></div>
+      </div>
+      <div class="mosaic-item" style="height:160px;">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0e1008 0%,#080c06 100%);"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(120,160,40,0.18) 0%,transparent 70%);"></div>
+      </div>
+      <div class="mosaic-item span-2" style="height:160px;">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a1408 0%,#120f06 100%);"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(210,160,50,0.22) 0%,transparent 70%);"></div>
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.28);"></div>
+        <div style="position:absolute;bottom:1rem;left:1rem;">
+          <div style="font-size:0.62rem;font-weight:700;color:rgba(225,176,114,0.5);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.3rem;font-family:'JetBrains Mono',monospace;">HR Automation</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.875rem;color:white;">Recruiting ops fully automated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div style="text-align:center;margin-bottom:4rem;">
+    <div class="section-label" style="justify-content:center;">Simple pricing</div>
+    <h2 class="display-lg">Start for free. Scale as you grow.</h2>
+    <p class="body-lg" style="margin-top:1rem;max-width:480px;margin-left:auto;margin-right:auto;">Every plan includes unlimited collaborators. No per-seat fees for reviewers.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:start;">
+    <div class="pricing-card">
+      <div class="pricing-tier">Starter</div>
+      <div class="pricing-price">$0</div>
+      <div class="pricing-period">forever free</div>
+      <div class="pricing-divider"></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>3 active workflows</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Up to 500 executions/mo</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>2 AI agents</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Basic monitoring</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Community support</span></div>
+      <a href="#" class="btn-pricing btn-pricing-outline">Get started free</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-tier" style="color:var(--gold);">Operator</div>
+      <div class="pricing-price">$49</div>
+      <div class="pricing-period">per month, billed annually</div>
+      <div class="pricing-divider"></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Unlimited workflows</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>50,000 executions/mo</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>10 AI agents</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Advanced monitoring</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>All integrations</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Priority support</span></div>
+      <a href="#" class="btn-pricing btn-pricing-solid">Claim Offer</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tier">Business</div>
+      <div class="pricing-price">$149</div>
+      <div class="pricing-period">per month, billed annually</div>
+      <div class="pricing-divider"></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Everything in Operator</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Unlimited executions</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Unlimited AI agents</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Team permissions & roles</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Custom integrations</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Analytics dashboard</span></div>
+      <a href="#" class="btn-pricing btn-pricing-outline">Start free trial</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tier">Enterprise</div>
+      <div class="pricing-price" style="font-size:2rem;">Custom</div>
+      <div class="pricing-period">contact for pricing</div>
+      <div class="pricing-divider"></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Everything in Business</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>On-premise deployment</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>SSO / SAML integration</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Dedicated account manager</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>Custom SLA & compliance</span></div>
+      <div class="pricing-feature"><div class="pricing-check">✓</div><span>SOC 2 & HIPAA support</span></div>
+      <a href="#" class="btn-pricing btn-pricing-outline">Contact sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div style="border-top:1px solid var(--border);">
+  <div class="cta-section">
+    <div class="cta-glow"></div>
+    <div style="position:relative;z-index:2;">
+      <h2 class="display-lg" style="margin-bottom:0.75rem;">Start using Operator AI<br>today for free.</h2>
+      <p class="body-lg" style="margin-bottom:2.5rem;">No credit card required. Free forever on the Starter plan.</p>
+      <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <a href="#" class="btn-hero-primary">Claim Offer</a>
+        <a href="#" class="btn-hero-ghost">Watch a demo</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid var(--border);">
+  <div class="footer">
+    <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:3rem;">
+      <div>
+        <a href="#" class="nav-logo" style="margin-bottom:1.25rem;display:inline-flex;">
+          <img src="brand_assets/logo.png" alt="Operator AI" style="height:36px;width:auto;">
+        </a>
+        <p class="body-md" style="margin-top:1rem;max-width:240px;font-size:0.75rem;">The AI platform that operates your business workflows on autopilot — intelligently and at scale.</p>
+        <div style="display:flex;gap:0.75rem;margin-top:1.5rem;">
+          <div style="width:32px;height:32px;border-radius:8px;background:rgba(225,176,114,0.06);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="rgba(225,176,114,0.5)"><path d="M12.6 1H10.4L7 6.3 3.6 1H1.4l4.6 6.6L1 13h2.2l3.6-5.3L10.4 13h2.2L8 6.6 12.6 1Z"/></svg>
+          </div>
+          <div style="width:32px;height:32px;border-radius:8px;background:rgba(225,176,114,0.06);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="rgba(225,176,114,0.5)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><circle cx="7" cy="7" r="2"/><circle cx="10.5" cy="3.5" r="0.5" fill="rgba(225,176,114,0.5)" stroke="none"/></svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Product</div>
+        <div class="footer-links">
+          <a href="#">Features</a>
+          <a href="#">Integrations</a>
+          <a href="#">Changelog</a>
+          <a href="#">Roadmap</a>
+          <a href="#">Status</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Solutions</div>
+        <div class="footer-links">
+          <a href="#">Sales Automation</a>
+          <a href="#">Customer Ops</a>
+          <a href="#">Finance Ops</a>
+          <a href="#">HR Automation</a>
+          <a href="#">Enterprise</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <div class="footer-links">
+          <a href="#">Blog</a>
+          <a href="#">Help Center</a>
+          <a href="#">Community</a>
+          <a href="#">API Docs</a>
+          <a href="#">Webinars</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-size:0.7rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">© 2025 Operator AI, Inc. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="#" style="font-size:0.7rem;color:var(--text-muted);text-decoration:none;font-family:'JetBrains Mono',monospace;">Privacy Policy</a>
+        <a href="#" style="font-size:0.7rem;color:var(--text-muted);text-decoration:none;font-family:'JetBrains Mono',monospace;">Cookie Policy</a>
+        <a href="#" style="font-size:0.7rem;color:var(--text-muted);text-decoration:none;font-family:'JetBrains Mono',monospace;">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const isPreview = location.search.includes('preview=1');
+
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // Ethereal shadow animation — hue-rotate driven by rAF (mirrors framer-motion animate loop)
+  (function() {
+    const hueEl = document.getElementById('ethereal-hue');
+    if (!hueEl) return;
+    let hue = 180;
+    (function tick() {
+      hue = (hue + 1.05) % 360;
+      hueEl.setAttribute('values', hue.toFixed(1));
+      requestAnimationFrame(tick);
+    })();
+  })();
+
+  // Scroll-triggered fade-in (disabled in preview/screenshot mode)
+  if (!isPreview) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.style.opacity = '1';
+          el.target.style.transform = 'translateY(0)';
+          observer.unobserve(el.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.feature-card, .pricing-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.55s cubic-bezier(0.28,0.44,0.49,1), transform 0.55s cubic-bezier(0.28,0.44,0.49,1)';
+      observer.observe(el);
+    });
+  }
+</script>
+
+</body>
+</html>

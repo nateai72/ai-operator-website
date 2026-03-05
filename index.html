@@ -432,39 +432,40 @@
     ::-webkit-scrollbar-thumb { background: rgba(225,176,114,0.2); border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(225,176,114,0.35); }
 
-    /* ETHEREAL SHADOW COMPONENT */
+    /* ETHEREAL SHADOW — HERO */
+    #ethereal-svg { position: absolute; width: 0; height: 0; overflow: hidden; }
     .ethereal-container {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      overflow: hidden;
-      pointer-events: none;
+      position: absolute; inset: 0; z-index: 1;
+      pointer-events: none; overflow: hidden;
     }
-    .ethereal-inner {
-      position: absolute;
-      inset: -100px;
+    .ethereal-distort {
+      position: absolute; inset: -100px;
       filter: url(#ethereal-filter) blur(4px);
     }
-    .ethereal-mask {
+    .ethereal-color {
+      width: 100%; height: 100%;
       background-color: rgba(225, 176, 114, 0.68);
       mask-image: url('https://framerusercontent.com/images/ceBGguIpUU8luwByxuQz79t7To.png');
       -webkit-mask-image: url('https://framerusercontent.com/images/ceBGguIpUU8luwByxuQz79t7To.png');
-      mask-size: cover;
-      -webkit-mask-size: cover;
-      mask-repeat: no-repeat;
-      -webkit-mask-repeat: no-repeat;
-      mask-position: center;
-      -webkit-mask-position: center;
-      width: 100%;
-      height: 100%;
+      mask-size: cover; -webkit-mask-size: cover;
+      mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;
+      mask-position: center; -webkit-mask-position: center;
     }
     .ethereal-noise {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background-image: url("https://framerusercontent.com/images/g0QcWrxr87K0ufOxIUFBakwYA8.png");
-      background-size: 240px;
-      background-repeat: repeat;
+      background-size: 240px 240px; background-repeat: repeat;
       opacity: 0.22;
+    }
+    .ethereal-shield {
+      position: absolute; inset: 0;
+      background: linear-gradient(110deg,
+        rgba(14,13,11,0.90) 0%,
+        rgba(14,13,11,0.70) 18%,
+        rgba(14,13,11,0.30) 42%,
+        rgba(14,13,11,0.06) 62%,
+        rgba(14,13,11,0.00) 100%
+      );
     }
 
     /* ANIMATIONS */
@@ -504,10 +505,10 @@
   <div class="hero-glow-warm"></div>
   <div class="hero-glow-gold"></div>
 
-  <!-- ETHEREAL SHADOW EFFECT — ported from React component to vanilla SVG/JS -->
-  <svg style="position:absolute;width:0;height:0;" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ethereal shadow: SVG filter definition -->
+  <svg id="ethereal-svg" aria-hidden="true">
     <defs>
-      <filter id="ethereal-filter" color-interpolation-filters="sRGB">
+      <filter id="ethereal-filter">
         <feTurbulence result="undulation" numOctaves="2" baseFrequency="0.0005,0.002" seed="0" type="turbulence"/>
         <feColorMatrix id="ethereal-hue" in="undulation" type="hueRotate" values="180"/>
         <feColorMatrix in="dist" result="circulation" type="matrix" values="4 0 0 0 1  4 0 0 0 1  4 0 0 0 1  1 0 0 0 0"/>
@@ -516,19 +517,19 @@
       </filter>
     </defs>
   </svg>
+  <!-- Ethereal animated glow layer -->
   <div class="ethereal-container">
-    <div class="ethereal-inner">
-      <div class="ethereal-mask"></div>
+    <div class="ethereal-distort">
+      <div class="ethereal-color"></div>
     </div>
     <div class="ethereal-noise"></div>
-    <!-- Directional gradient: keeps left/text side dark for readability, fades out on right -->
-    <div style="position:absolute;inset:0;background:linear-gradient(105deg, rgba(14,13,11,0.78) 0%, rgba(14,13,11,0.42) 38%, rgba(14,13,11,0.14) 65%, rgba(14,13,11,0.04) 100%);"></div>
+    <div class="ethereal-shield"></div>
   </div>
 
   <div class="hero-inner">
     <div class="hero-left">
-      <h1 class="display-xl" style="margin-bottom:1.5rem;text-shadow:0 2px 48px rgba(14,13,11,0.9),0 8px 80px rgba(14,13,11,0.7);">The AI that runs<br>your operations<br>on autopilot.</h1>
-      <p class="body-lg" style="max-width:440px;text-shadow:0 1px 24px rgba(14,13,11,0.95),0 4px 48px rgba(14,13,11,0.8);">Deploy intelligent agents that automate complex workflows, make smart decisions, and execute tasks — so your team can focus on what matters.</p>
+      <h1 class="display-xl" style="margin-bottom:1.5rem;text-shadow:0 0 48px rgba(14,13,11,0.95),0 2px 12px rgba(14,13,11,0.85);">The AI that runs<br>your operations<br>on autopilot.</h1>
+      <p class="body-lg" style="max-width:440px;text-shadow:0 1px 8px rgba(14,13,11,0.8);">Deploy intelligent agents that automate complex workflows, make smart decisions, and execute tasks — so your team can focus on what matters.</p>
       <div class="hero-ctas">
         <a href="#" class="btn-hero-primary">Claim Offer</a>
         <a href="#" class="btn-hero-ghost">
@@ -1159,23 +1160,24 @@
 <script>
   const isPreview = location.search.includes('preview=1');
 
+  // Ethereal shadow animation (ported from framer-motion, scale=100, speed=90)
+  (function() {
+    const hueEl = document.getElementById('ethereal-hue');
+    if (!hueEl) return;
+    let hue = 0;
+    function animateEthereal() {
+      hue = (hue + 1.05) % 360; // ~1.05 deg/frame @ 60fps matches speed=90
+      hueEl.setAttribute('values', String(hue));
+      requestAnimationFrame(animateEthereal);
+    }
+    requestAnimationFrame(animateEthereal);
+  })();
+
   // Nav scroll
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 20);
   }, { passive: true });
-
-  // Ethereal shadow animation — hue-rotate driven by rAF (mirrors framer-motion animate loop)
-  (function() {
-    const hueEl = document.getElementById('ethereal-hue');
-    if (!hueEl) return;
-    let hue = 180;
-    (function tick() {
-      hue = (hue + 1.05) % 360;
-      hueEl.setAttribute('values', hue.toFixed(1));
-      requestAnimationFrame(tick);
-    })();
-  })();
 
   // Scroll-triggered fade-in (disabled in preview/screenshot mode)
   if (!isPreview) {
